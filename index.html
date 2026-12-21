@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azeito olive oil from Trás-os-Montes</title>
+<meta name="claude:search" content="An animated landing page for Azeito, an olive oil brand from Trás-os-Montes, Portugal. It tells the region's story, shows how to refill bottles from a tin with a funnel, and has a waiting list form.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=EB+Garamond:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe2cb;--light:#f8f0de;--green:#16341f;--yellow:#f8b91e;--olive:#66742f;--kraft:#c49862;--roof:#c4502e;--disp:'Lilita One','Arial Rounded MT Bold',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--green);font:20px/1.55 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:.35em}
+h3{font-size:1.6rem;margin-bottom:.3em}
+h2,h3,.steps b{font-family:'Fraunces',Georgia,serif!important;font-weight:800!important;font-variation-settings:'SOFT' 100}
+nav .links a{font:500 1rem 'Jost',Futura,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+nav .links a:not(.btn):hover{box-shadow:0 3px 0 var(--yellow)}
+.langs{display:flex;gap:2px;margin-left:auto;margin-right:12px}
+.langs button{font:600 .85rem 'Jost',sans-serif;border:0;background:none;color:var(--green);padding:6px 9px;border-radius:20px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--yellow)}
+nav .links{margin-right:0}
+.scene{container-type:inline-size;width:100%}
+.lid{background:var(--kraft);border-radius:22px 22px 0 0;padding:3.5cqw;text-align:center}
+.lid img{width:100%;height:19cqw;object-fit:cover;border-radius:10px;mix-blend-mode:multiply}
+.tray{background:#a77a45;border:2.5cqw solid var(--kraft);border-radius:0 0 22px 22px;box-shadow:inset 0 14px 24px #3a260066,0 30px 50px #3a260040;height:54cqw;display:flex;align-items:flex-end;justify-content:center;gap:1.5cqw;padding:2cqw}
+.tray img{width:auto;filter:drop-shadow(0 8px 8px #2a1a0088)}
+.tray .t{height:44cqw}.tray .b{height:38cqw}.tray .f{height:13cqw;align-self:center}
+.boxnote{text-align:center;font-weight:600;margin-top:14px}
+.cans{display:flex;justify-content:center;align-items:flex-end;gap:24px;height:300px}
+.cans img{height:100%;filter:drop-shadow(0 10px 10px #2a1a0055)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.split{grid-template-columns:1fr}.cans{height:240px}}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--roof);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+.btn{display:inline-block;font:1.15rem var(--disp);background:var(--green);color:var(--light);border:0;border-radius:40px;padding:.75em 1.6em;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+nav{position:fixed;inset:12px 12px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;background:var(--light);border-radius:50px;padding:8px 8px 8px 24px;box-shadow:0 8px 24px #3a26001f}
+nav b{font:1.6rem var(--disp)}
+nav .links{display:flex;gap:26px;align-items:center}
+nav .btn{font-size:1rem;padding:.55em 1.2em}
+@media(max-width:1080px){nav .links a:not(.btn){display:none}nav{padding-left:14px!important}nav b{font-size:1.3rem!important}nav .links .btn{font-size:.82rem;padding:.6em .8em}.langs{margin-right:4px}.langs button{padding:5px}}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--yellow);z-index:30;width:0}
+
+/* hero */
+#top{position:relative;z-index:3;min-height:100svh;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:110px 0 60px}
+#top h1{font:800 clamp(2.8rem,6vw,5.2rem)/1.04 'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100}
+#top p{max-width:30em;margin:1em 0 1.6em}
+.frame{border-radius:200px 200px 24px 24px;overflow:hidden;border:10px solid var(--light);box-shadow:0 30px 60px #3a260040;aspect-ratio:1312/1199}
+.frame img{width:100%;height:100%;object-fit:cover;will-change:transform}
+@media(max-width:860px){#top{grid-template-columns:1fr}.frame{border-radius:100px 100px 20px 20px}}
+
+/* branches */
+.branch{position:absolute;pointer-events:none;width:clamp(150px,28vw,380px);z-index:2;will-change:transform}
+.branch .lf{transform-box:fill-box;transform-origin:0 50%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-5deg}to{rotate:6deg}}
+.sec{position:relative;padding:120px 0}
+
+/* region */
+.region{background:var(--green);color:var(--light);border-radius:48px 48px 0 0}
+.hills{position:relative;height:min(70vw,520px);margin-top:50px;overflow:hidden;border-radius:28px;background:#f5d98b}
+.hills svg{position:absolute;bottom:0;left:-5%;width:110%;height:100%;will-change:transform}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;margin-top:50px}
+.region .facts h3{color:var(--yellow)}
+
+/* sideways story */
+#story{height:420vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-top:70px;touch-action:pan-y}
+.pin h2{font-size:clamp(2rem,4.5vw,3.4rem);margin:0}
+.track{display:flex;gap:28px;padding:0 max(20px,calc((100vw - 1180px)/2));width:max-content;will-change:transform}
+.card{width:min(440px,82vw);background:var(--light);border-radius:28px;padding:24px;min-height:min(520px,70svh);display:flex;flex-direction:column}
+.card:nth-child(even){background:var(--yellow)}
+.card svg{width:100%;height:min(250px,30svh);margin-bottom:14px}
+.card p{font-size:clamp(1rem,2.4svh,1.2rem)}
+
+/* why */
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.oil{border-radius:32px;padding:36px;display:grid;justify-items:center;text-align:center;background:var(--yellow)}
+.oil+.oil{background:var(--light)}
+.oil .imgs{display:flex;gap:4%;align-items:flex-end;justify-content:center;height:390px;width:100%;margin-bottom:22px}
+.oil .imgs img{height:88%;width:auto;min-width:0;max-width:52%;object-fit:contain;object-position:bottom;transition:transform .35s}
+.oil .imgs img:last-child{height:100%}
+.oil:hover img:first-child{transform:rotate(-4deg)}.oil:hover img:last-child{transform:rotate(4deg)}
+@media(max-width:760px){.twin{grid-template-columns:1fr}.oil{padding:24px}.oil .imgs{height:280px}}
+
+/* how */
+#how{height:400vh;position:relative}
+#how .pin{display:grid;grid-template-columns:.8fr 1.2fr;align-content:center;align-items:center;width:min(1180px,100% - 40px);margin:auto}
+#toon{width:100%;max-height:78svh}
+.steps{list-style:none;padding:0;margin-top:24px}
+.steps li{padding:12px 18px;border-radius:18px;opacity:.45;transition:.3s}
+.steps li.on{opacity:1;background:var(--light)}#refill .steps li{margin-bottom:8px}
+.steps b{font:400 1.3rem var(--disp);display:block}
+@media(max-width:800px){#how .pin{grid-template-columns:1fr;gap:4px}#how h2{font-size:2rem;margin:0}#toon{max-height:46svh}.steps{margin:0;display:grid}.steps li{grid-area:1/1;opacity:0}.steps li.on{opacity:1}}
+
+/* gift */
+.gift img{border-radius:28px;width:100%;box-shadow:0 24px 50px #3a260033}
+.gift .two{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-top:30px}
+@media(max-width:760px){.gift .two{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(50px) rotate(1deg);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* waitlist */
+#join{background:var(--yellow);text-align:center;overflow:hidden}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:30px auto 0;text-align:left}
+label{font-weight:600;font-size:1rem}
+input,select{width:100%;font:inherit;padding:.6em .9em;border:2px solid var(--green);border-radius:14px;background:var(--light);color:var(--green)}
+.full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+#msg{min-height:1.6em;margin-top:14px;font-weight:600}
+footer{background:var(--green);color:var(--light);padding:60px 0;text-align:center}
+footer b{font:clamp(4rem,16vw,11rem)/1 var(--disp);display:block;color:var(--yellow)}
+.fall{position:fixed;top:-30px;width:14px;height:28px;border-radius:100% 0;background:var(--olive);z-index:1;pointer-events:none;animation:fall linear infinite;opacity:.55}
+@keyframes fall{to{translate:60px 112vh;rotate:540deg}}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+ .fall{display:none}.reveal{opacity:1;transform:none}
+ #story,#how{height:auto}.pin{position:static;height:auto;padding:80px 0}.track{flex-wrap:wrap;width:auto}
+ #how .steps li{opacity:1}
+ @media(max-width:800px){#how .steps li{grid-area:auto}}
+}
+#box{height:280vh;position:relative}
+#box h2{margin:0;font-size:clamp(2rem,4.5vw,3.4rem)}
+.chest{position:relative;width:min(100%,900px,70svh);aspect-ratio:2/1;margin:clamp(90px,20svh,170px) auto 14px;perspective:1800px;container-type:size}
+.inside{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:1cqw;padding:0 1cqw 5cqh;background:#a77a45;border:2cqw solid var(--kraft);border-radius:18px;box-shadow:inset 0 14px 28px #3a260077,0 26px 44px #3a260040}
+.inside img{width:auto;filter:drop-shadow(0 8px 8px #2a1a0088);will-change:transform}
+.inside .t{height:82cqh}.inside .b{height:72cqh}.inside .f{height:26cqh;align-self:center}
+.cover{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.cover img,.cover span{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:18px}
+.cover img{object-fit:cover}
+.cover span{transform:rotateX(180deg);background:var(--kraft) url(img/land.jpg) center/92% 80% no-repeat}
+@media(prefers-reduced-motion:reduce){#box{height:auto}.cover{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><b>Azeito</b><div class="langs" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="de" aria-pressed="false">DE</button></div><div class="links"><a href="#region">The region</a><a href="#story">The story</a><a href="#how">How it works</a><a href="#refill">Refill cans</a><a class="btn" href="#join">Join the waiting list</a></div></nav>
+
+<main>
+<section style="position:relative;overflow:hidden">
+  <svg class="branch" data-b="r" style="right:-20px;top:40px"></svg>
+  <svg class="branch" data-b="l" style="left:-90px;bottom:-110px"></svg>
+  <div id="top" class="wrap">
+    <div>
+      <h1>Real olive oil from the land of Bragança</h1>
+      <p>Azeito brings the oil of Trás-os-Montes, Portugal, to your kitchen. Keep a tin in the cupboard, fill your bottle, and cook.</p>
+      <a class="btn" href="#join">Join the waiting list</a>
+    </div>
+    <div class="frame"><img id="heroimg" src="img/hero.jpg" alt="Azeito gift box, Sizzle and Drizzle bottles, two 1 litre tins and a steel funnel"></div>
+  </div>
+</section>
+
+<section class="sec region" id="region">
+  <div class="wrap">
+    <h2>Behind the mountains</h2>
+    <p style="max-width:34em">Trás-os-Montes means "behind the mountains". It is the far north-east of Portugal: stone villages, a castle above Bragança, hot valleys, cold winters and old olive trees on the slopes.</p>
+    <div class="hills" id="hills" role="img" aria-label="Illustration of hills, olive trees, a village and Bragança castle under a sun"></div>
+    <div class="facts">
+      <div><h3>Centuries of oil</h3><p>Olive oil has mattered here since at least the 16th century.</p></div>
+      <div><h3>Its own olives</h3><p>Cobrançosa, Verdeal Transmontana and Madural are the region's classic varieties, along with Cordovil.</p></div>
+      <div><h3>A protected name</h3><p>"Azeite de Trás-os-Montes" has been a protected designation of origin since 1994, for oils that pass its certification.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="taste">
+  <div class="wrap">
+    <h2>The taste of Bragança's land</h2>
+    <p style="max-width:34em">Olive oils from Trás-os-Montes are known for a balanced, distinctive character: the smell and flavour of fresh olives, sometimes a note of almond, and a yellow-green colour.</p>
+    <div class="facts">
+      <div class="reveal"><h3>Fresh and fruity</h3><p>It smells of fresh fruit and green things.</p></div>
+      <div class="reveal"><h3>A touch of almond</h3><p>Some oils carry a nutty, almond note.</p></div>
+      <div class="reveal"><h3>Sweet first</h3><p>A gentle sweetness opens each spoonful.</p></div>
+      <div class="reveal"><h3>A peppery finish</h3><p>A pleasant bitterness and a warm tingle follow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="story" aria-label="How the oil is made">
+  <div class="pin">
+    <div class="wrap"><h2>From branch to bottle</h2><p>Scroll, or swipe sideways.</p></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="sec" style="overflow:hidden">
+  <svg class="branch" data-b="r" style="right:-60px;top:-10px"></svg>
+  <div class="wrap">
+    <h2>Two oils, two jobs</h2>
+    <p style="max-width:32em">One for the pan, one for the plate, so you never use your finest oil where you don't need to.</p>
+    <div class="twin">
+      <article class="oil reveal"><div class="imgs"><img src="img/sizzle.png" alt="Sizzle bottle"><img src="img/tin-y.png" alt="Yellow virgin olive oil tin"></div><h3>Sizzle</h3><p>Virgin olive oil for cooking, grilling and roasting. In India: your tadka, your sabzi, your air fryer.</p></article>
+      <article class="oil reveal"><div class="imgs"><img src="img/drizzle.png" alt="Drizzle bottle"><img src="img/tin-c.png" alt="Cream extra virgin olive oil tin"></div><h3>Drizzle</h3><p>Extra virgin olive oil for finishing: salads, warm bread, dal just before serving.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-label="How refilling works">
+  <div class="pin">
+    <div>
+      <h2>Tin, funnel, bottle</h2>
+      <ol class="steps">
+        <li class="on"><b>Get your tin</b>A 1 litre tin keeps the oil away from light.</li>
+        <li><b>Set the funnel</b>Take off the nozzle cap and sit the funnel in the bottle.</li>
+        <li><b>Pour</b>Tilt the tin gently and watch the bottle fill.</li>
+        <li><b>Cap and cook</b>Screw the nozzle back on. Store the tin somewhere cool and dark.</li>
+      </ol>
+    </div>
+    <svg id="toon" viewBox="0 0 600 600" role="img" aria-label="Cartoon of a cook pouring oil from a tin through a funnel into a bottle">
+      <circle cx="300" cy="290" r="270" fill="#f8b91e"/>
+      <g id="cook">
+        <path d="M70 480C70 340 110 290 170 290s105 50 100 190Z" fill="#16341f"/>
+        <circle cx="175" cy="225" r="58" fill="#f8f0de" stroke="#16341f" stroke-width="7"/>
+        <path d="M112 225c0-95 140-95 128-12-35-2-75-18-88-42-8 28-15 40-40 54Z" fill="#16341f"/><circle cx="108" cy="205" r="30" fill="#16341f"/>
+        <g id="eyes" stroke="#16341f" stroke-width="6" stroke-linecap="round" fill="none"><path d="M186 222h2M214 220h2"/><path d="M188 248q14 12 28-2"/></g>
+      </g>
+      <rect x="30" y="480" width="540" height="22" rx="11" fill="#16341f"/>
+      <g id="bottle">
+        <clipPath id="bc"><path d="M355 345h30v25q45 15 45 55v55H310v-55q0-40 45-55Z"/></clipPath>
+        <path d="M355 345h30v25q45 15 45 55v55H310v-55q0-40 45-55Z" fill="#f8f0de"/>
+        <rect id="fill" x="300" y="480" width="140" height="0" fill="#c9a227" clip-path="url(#bc)"/>
+        <path d="M355 345h30v25q45 15 45 55v55H310v-55q0-40 45-55Z" fill="none" stroke="#16341f" stroke-width="7" stroke-linejoin="round"/>
+        <text x="370" y="445" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="28" fill="#16341f">AZEITO</text>
+      </g>
+      <g id="cap"><path d="M352 346v-22h36v22ZM362 324l8-36 8 36Z" fill="#16341f"/></g>
+      <path id="funnel" d="M330 290h80l-32 42v30h-16v-30Z" fill="#d7d9d4" stroke="#16341f" stroke-width="6" stroke-linejoin="round"/>
+      <path id="stream" d="" fill="none" stroke="#c9a227" stroke-width="10" stroke-linecap="round" stroke-dasharray="26 8"/>
+      <g id="tin">
+        <rect x="-55" y="-80" width="110" height="160" rx="10" fill="#f8f0de" stroke="#16341f" stroke-width="7"/>
+        <rect x="22" y="-98" width="24" height="18" fill="#16341f"/>
+        <text y="-35" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="28" fill="#16341f">AZEITO</text>
+        <path d="M-52 77v-30q30-35 55-5t49-20v55Z" fill="#66742f"/><text y="12" text-anchor="middle" font-size="20" fill="#16341f">1 L</text>
+        <circle id="hand" cx="-55" cy="15" r="20" fill="#f8f0de" stroke="#16341f" stroke-width="6"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="refill" style="overflow:hidden">
+  <svg class="branch" data-b="l" style="left:-90px;top:-20px"></svg>
+  <div class="wrap split">
+    <div>
+      <h2>Running low? Order cans</h2>
+      <p>Your box is bought once. When your tins are empty, keep your bottles and funnel and order 500 ml refill cans. Cans are sold on their own, not in the box.</p>
+      <ol class="steps">
+        <li class="on"><b>Keep your bottles</b>Sizzle and Drizzle stay in your kitchen.</li>
+        <li class="on"><b>Order a can</b>Choose virgin for cooking or extra virgin for finishing.</li>
+        <li class="on"><b>Pour and recycle</b>Fill the bottle through your funnel, then recycle the metal can.</li>
+      </ol>
+      <h3>Lighter on the planet</h3>
+      <p>Reusing the same bottles means no new plastic bottle with every order, and metal cans can be recycled.</p>
+    </div>
+    <div class="cans reveal"><img src="img/can-y.png" alt="500 ml virgin olive oil refill can"><img src="img/can-c.png" alt="500 ml extra virgin olive oil refill can"></div>
+  </div>
+</section>
+
+<section class="gift" id="box">
+  <div class="pin">
+    <div class="wrap" style="text-align:center">
+      <h2>The Azeito box</h2>
+      <p>Scroll to open the box.</p>
+      <div class="chest">
+        <div class="inside"><img class="t" src="img/tin-y.png" alt="1 litre yellow tin"><img class="b" src="img/sizzle.png" alt="Sizzle bottle"><img class="f" src="img/funnel.png" alt="Funnel"><img class="b" src="img/drizzle.png" alt="Drizzle bottle"><img class="t" src="img/tin-c.png" alt="1 litre cream tin"></div>
+        <div class="cover"><img src="img/box.jpg" alt="Closed kraft Azeito box"><span></span></div>
+      </div>
+      <h3>What is inside</h3><p>Two 1 litre tins, one Sizzle bottle, one Drizzle bottle, a steel funnel and a recipe guide. Refill cans are ordered separately.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="join">
+  <svg class="branch" data-b="l" style="left:-50px;top:0"></svg>
+  <svg class="branch" data-b="r" style="right:-50px;bottom:0"></svg>
+  <div class="wrap" style="position:relative;z-index:3">
+    <h2>Be first to taste it</h2>
+    <p>Azeito is not on sale yet. Leave your email and we will write when the first bottles are ready, starting with India.</p>
+    <form id="wl">
+      <label>Name<input id="n" name="name" autocomplete="name" required></label>
+      <label>Email<input id="e" name="email" type="email" autocomplete="email" required></label>
+      <label>City<input id="c" name="city" autocomplete="address-level2"></label>
+      <label>Which oil?<select id="o" name="oil"><option value="Both">Both</option><option value="Sizzle">Sizzle, for cooking</option><option value="Drizzle">Drizzle, for salads</option></select></label>
+      <label class="full" style="font-weight:400"><input type="checkbox" required style="width:auto"> Email me about the Azeito launch. I can ask to be removed at any time.</label>
+      <button class="btn full" type="submit">Join the waiting list</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+</main>
+<footer><b>Azeito</b><p>Azeite de verdade. Da terra de Bragança para a sua mesa.</p><p>Trás-os-Montes, Portugal</p></footer>
+
+<script>
+// Paste your form address here (for example a Formspree endpoint) to collect sign-ups.
+const FORM_ENDPOINT = "";
+
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const leaf=(x,y,a,s,c,d=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path class="lf" style="animation-delay:-${d}s" d="M0 0Q30-20 72 0Q30 20 0 0Z" fill="${c}"/></g>`;
+const olive=(x,y,r=11)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.35}" fill="#16341f"/><circle cx="${x-r*.35}" cy="${y-r*.5}" r="${r*.2}" fill="#f8f0de"/>`;
+
+// olive branches
+document.querySelectorAll('.branch').forEach(s=>{
+  let h='<path d="M400 40Q250 70 30 210" fill="none" stroke="#4a3b1c" stroke-width="7" stroke-linecap="round"/>';
+  for(let i=0;i<13;i++){const t=i/13,x=390-350*t,y=43+165*t*t+10*t;h+=leaf(x,y,(i%2?95:215)+i*3,1.15-t*.35,i%3?'#66742f':'#2f4d27',i*.37)}
+  h+=olive(300,105)+olive(322,116,9)+olive(190,150,10);
+  s.setAttribute('viewBox','0 0 420 300');s.innerHTML=s.dataset.b==='l'?`<g transform="translate(420) scale(-1 1)">${h}</g>`:h;
+});
+
+// landscape layers
+const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v-18h-6Z" fill="#4a3b1c"/><ellipse cy="-30" rx="22" ry="18" fill="${c}"/></g>`;
+const house=(x,y,w)=>`<path d="M${x} ${y}h${w}v-26h-${w}Z" fill="#f8f0de"/><path d="M${x-3} ${y-26}l${w/2+3}-15 ${w/2+3} 15Z" fill="#c4502e"/><rect x="${x+w/2-3}" y="${y-13}" width="6" height="13" fill="#16341f"/>`;
+const layer=(d,body)=>`<svg data-d="${d}" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice">${body}</svg>`;
+let near='<path d="M0 420Q250 330 520 420T1000 390V500H0Z" fill="#2f4d27"/>';for(let i=0;i<18;i++)near+=tree(30+i*56,430+(i%3)*22,1.3,'#16341f');
+let vill='<path d="M0 330Q200 250 430 300T1000 270V500H0Z" fill="#8a8b36"/>';
+[560,600,645,700,748,800].forEach((x,i)=>vill+=house(x,300-(i%3)*10,32+(i%2)*8));for(let i=0;i<14;i++)vill+=tree(40+i*36,345+(i%4)*14,.8,'#3f5a2b');
+$('#hills').innerHTML=
+ layer(.05,'<circle cx="250" cy="130" r="62" fill="#f8b91e"/>')+
+ layer(.1,'<path d="M0 300Q180 170 360 260T720 200T1000 240V500H0Z" fill="#b8a85a"/><path d="M660 250v-80h14v12h12v-12h14v36h34v-70h13v11h11v-11h14v70h30v-30h13v12h11v-12h13v74Z" fill="#16341f"/>')+
+ layer(.18,vill)+layer(.3,near);
+
+// story cards
+const art=b=>`<svg viewBox="0 0 400 250" aria-hidden="true">${b}</svg>`;
+let bloom='<path d="M30 190Q200 120 380 70" stroke="#4a3b1c" stroke-width="8" fill="none"/>';for(let i=0;i<9;i++)bloom+=leaf(50+i*36,180-i*13,i%2?30:-95,1,'#66742f',i*.3)+`<circle cx="${70+i*36}" cy="${150-i*13}" r="6" fill="#fff" stroke="#f8b91e" stroke-width="3"/>`;
+let pick='<path d="M10 40Q180 10 390 60" stroke="#4a3b1c" stroke-width="9" fill="none"/>';for(let i=0;i<8;i++)pick+=leaf(40+i*45,40,i%2?70:120,1,'#2f4d27',i*.4);
+pick+='<g class="drop">'+olive(100,100)+olive(190,120,13)+olive(270,95)+'</g><path d="M70 180h260l-30 62H100Z" fill="#c49862" stroke="#16341f" stroke-width="5"/>'+olive(140,175,13)+olive(180,170,13)+olive(222,176,13)+olive(262,172,13);
+const mill='<rect x="40" y="200" width="320" height="30" rx="8" fill="#16341f"/><g class="spin"><circle cx="150" cy="135" r="65" fill="#c9bfa8" stroke="#16341f" stroke-width="7"/><path d="M150 75v120M90 135h120" stroke="#16341f" stroke-width="5"/></g><path d="M215 165h70v-20" stroke="#16341f" stroke-width="8" fill="none"/><path class="flow" d="M285 145q25 15 25 55" stroke="#c9a227" stroke-width="10" fill="none" stroke-dasharray="14 8"/>';
+let table='<ellipse cx="200" cy="200" rx="150" ry="34" fill="#f8f0de" stroke="#16341f" stroke-width="6"/><path d="M90 196q45-90 110-8Z" fill="#c49862" stroke="#16341f" stroke-width="5"/><ellipse cx="260" cy="194" rx="55" ry="15" fill="#c9a227"/>';table+=olive(245,185,8)+olive(285,188,8)+'<path class="flow" d="M262 50v125" stroke="#c9a227" stroke-width="8" stroke-dasharray="20 12" fill="none"/><path d="M230 20h60l-20 32h-20Z" fill="#16341f"/>';
+$('#track').innerHTML=[
+ ['Spring: the trees flower','Small white blossoms open on the slopes. Each one that sets can become an olive by autumn.',bloom],
+ ['Autumn: the harvest','Portugal usually picks in October and November, sometimes into winter. Olives turn from green to purple, and picking time shapes the taste.',pick],
+ ['At the mill','Good oil is pressed soon after picking, by mechanical means only, and kept cool so its aroma survives.',mill],
+ ['At your table','Fruity, with a little bitterness and a peppery finish. That kick is normal in fresh olive oil.',table]
+].map(c=>`<article class="card">${art(c[2])}<h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('');
+const st=document.createElement('style');st.textContent='.spin{transform-origin:150px 135px;animation:spin 6s linear infinite}.flow{animation:flow .8s linear infinite}.drop{animation:drop 2.4s ease-in infinite}@keyframes spin{to{rotate:360deg}}@keyframes flow{to{stroke-dashoffset:-64}}@keyframes drop{70%,to{translate:0 60px}}';document.head.append(st);
+
+// scroll driven motion
+const clamp=v=>Math.max(0,Math.min(1,v)), seg=(p,a,b)=>clamp((p-a)/(b-a));
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+function toon(p){
+  const move=seg(p,.22,.42), back=seg(p,.76,.86), tilt=move*(1-back);
+  $('#funnel').style.transform=`translate(0px,${-130*(1-seg(p,.12,.28))-150*seg(p,.78,.9)}px)`;
+  $('#funnel').style.opacity=seg(p,.08,.18)*(1-seg(p,.84,.92));
+  const off=seg(p,.08,.2)*(1-seg(p,.86,.96));
+  $('#cap').style.transform=`translate(${120*off}px,${132*off}px)`;
+  $('#tin').setAttribute('transform',`translate(${515-25*tilt} ${376-181*tilt}) rotate(${-108*tilt}) scale(1.3)`);
+  const pouring=p>.43&&p<.74;
+  $('#stream').setAttribute('d',pouring?'M368 190Q366 230 370 296':'');
+  $('#stream').style.strokeDashoffset=-p*3000;
+  const h=135*seg(p,.44,.75);$('#fill').setAttribute('y',480-h);$('#fill').setAttribute('height',h);
+  $('#cook').style.transform=`translateY(${Math.sin(p*25)*4}px)`;
+  const i=p<.12?0:p<.42?1:p<.78?2:3;
+  document.querySelectorAll('#how .steps li').forEach((l,k)=>l.classList.toggle('on',k===i));
+}
+function frame(){
+  const y=scrollY;$('#bar').style.width=100*y/(document.body.scrollHeight-innerHeight)+'%';
+  if(still){toon(.6);return}
+  $('#heroimg').style.transform=`scale(${1+Math.min(y,900)/6000})`;
+  document.querySelectorAll('.branch').forEach(b=>{const r=b.parentElement.getBoundingClientRect(),d=(r.top+r.height/2-innerHeight/2)/innerHeight,s=b.dataset.b==='l'?-1:1;b.style.transform=`translate(${s*Math.abs(d)*40}px,${d*50}px) rotate(${s*d*9}deg)`});
+  const hr=$('#hills').getBoundingClientRect(),hp=(hr.top-innerHeight*.2)/innerHeight;
+  document.querySelectorAll('#hills svg').forEach(s=>s.style.transform=`translateY(${Math.max(0,hp)*s.dataset.d*500}px)`);
+  const tr=$('#track');tr.style.transform=`translateX(${-prog($('#story'))*Math.max(0,tr.scrollWidth-innerWidth)}px)`;
+  toon(prog($('#how')));
+  const o=seg(prog($('#box')),.08,.7);$('.cover').style.transform=`rotateX(${o*112}deg)`;
+  document.querySelectorAll('.inside img').forEach((e,i)=>{const k=seg(o,.35+i*.07,.7+i*.07);e.style.transform=`translateY(${(1-k)*14}px) scale(${.92+.08*k})`});
+}
+let q=false;const tick=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;frame()})}};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);frame();
+
+// sideways swipe moves the story
+let tx,ty;const pin=$('#story .pin');
+pin.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+pin.addEventListener('touchmove',e=>{const x=e.touches[0].clientX,y=e.touches[0].clientY;if(Math.abs(x-tx)>Math.abs(y-ty))scrollBy({top:(tx-x)*1.8,behavior:'instant'});tx=x;ty=y},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+if(!still)for(let i=0;i<9;i++){const d=document.createElement('i');d.className='fall';d.style.cssText=`left:${i*11+4}vw;animation-duration:${14+i%4*4}s;animation-delay:-${i*3}s`;document.body.append(d)}
+
+const T={"The region": ["La région", "Die Region"], "The story": ["L'histoire", "Die Geschichte"], "How it works": ["Comment ça marche", "So funktioniert's"], "Refill cans": ["Recharges", "Nachfüllen"], "Join the waiting list": ["Liste d'attente", "Warteliste"], "Real olive oil from the land of Bragança": ["La vraie huile d'olive de la terre de Bragance", "Echtes Olivenöl aus dem Land von Bragança"], "Azeito brings the oil of Trás-os-Montes, Portugal, to your kitchen. Keep a tin in the cupboard, fill your bottle, and cook.": ["Azeito apporte l'huile du Trás-os-Montes, au Portugal, dans votre cuisine. Gardez un bidon au placard, remplissez votre bouteille et cuisinez.", "Azeito bringt das Öl aus Trás-os-Montes in Portugal in Ihre Küche. Dose in den Schrank, Flasche füllen, loskochen."], "Behind the mountains": ["Derrière les montagnes", "Hinter den Bergen"], "Trás-os-Montes means \"behind the mountains\". It is the far north-east of Portugal: stone villages, a castle above Bragança, hot valleys, cold winters and old olive trees on the slopes.": ["Trás-os-Montes signifie « derrière les montagnes ». C'est l'extrême nord-est du Portugal : villages de pierre, un château au-dessus de Bragance, des vallées chaudes, des hivers froids et de vieux oliviers sur les pentes.", "Trás-os-Montes bedeutet „hinter den Bergen“. Es ist der äußerste Nordosten Portugals: Steindörfer, eine Burg über Bragança, heiße Täler, kalte Winter und alte Olivenbäume an den Hängen."], "Centuries of oil": ["Des siècles d'huile", "Jahrhunderte voller Öl"], "Olive oil has mattered here since at least the 16th century.": ["L'huile d'olive compte ici depuis au moins le XVIe siècle.", "Olivenöl ist hier mindestens seit dem 16. Jahrhundert wichtig."], "Its own olives": ["Ses propres olives", "Eigene Olivensorten"], "Cobrançosa, Verdeal Transmontana and Madural are the region's classic varieties, along with Cordovil.": ["Cobrançosa, Verdeal Transmontana et Madural sont les variétés classiques de la région, avec la Cordovil.", "Cobrançosa, Verdeal Transmontana und Madural sind die klassischen Sorten der Region, dazu Cordovil."], "A protected name": ["Un nom protégé", "Ein geschützter Name"], "\"Azeite de Trás-os-Montes\" has been a protected designation of origin since 1994, for oils that pass its certification.": ["« Azeite de Trás-os-Montes » est une appellation d'origine protégée depuis 1994, pour les huiles qui obtiennent la certification.", "„Azeite de Trás-os-Montes“ ist seit 1994 eine geschützte Ursprungsbezeichnung für Öle, die die Zertifizierung bestehen."], "The taste of Bragança's land": ["Le goût de la terre de Bragance", "Der Geschmack von Bragança"], "Olive oils from Trás-os-Montes are known for a balanced, distinctive character: the smell and flavour of fresh olives, sometimes a note of almond, and a yellow-green colour.": ["Les huiles du Trás-os-Montes sont connues pour leur caractère équilibré et distinctif : l'odeur et la saveur d'olives fraîches, parfois une note d'amande, et une couleur jaune-vert.", "Öle aus Trás-os-Montes sind für ihren ausgewogenen, eigenen Charakter bekannt: Duft und Geschmack frischer Oliven, manchmal eine Mandelnote und eine gelbgrüne Farbe."], "Fresh and fruity": ["Frais et fruité", "Frisch und fruchtig"], "It smells of fresh fruit and green things.": ["Il sent le fruit frais et la verdure.", "Es duftet nach frischen Früchten und Grünem."], "A touch of almond": ["Une touche d'amande", "Ein Hauch Mandel"], "Some oils carry a nutty, almond note.": ["Certaines huiles ont une note d'amande.", "Manche Öle haben eine nussige Mandelnote."], "Sweet first": ["D'abord doux", "Zuerst mild"], "A gentle sweetness opens each spoonful.": ["Une légère douceur ouvre chaque cuillerée.", "Jeder Löffel beginnt mit sanfter Süße."], "A peppery finish": ["Une finale poivrée", "Pfeffriger Abgang"], "A pleasant bitterness and a warm tingle follow.": ["Viennent ensuite une agréable amertume et un picotement chaud.", "Dann folgen angenehme Bitterkeit und ein warmes Kribbeln."], "From branch to bottle": ["De la branche à la bouteille", "Vom Zweig in die Flasche"], "Scroll, or swipe sideways.": ["Faites défiler ou balayez.", "Scrollen oder seitlich wischen."], "Spring: the trees flower": ["Printemps : les oliviers fleurissent", "Frühling: Die Bäume blühen"], "Small white blossoms open on the slopes. Each one that sets can become an olive by autumn.": ["De petites fleurs blanches s'ouvrent sur les pentes. Chacune qui noue peut devenir une olive en automne.", "Kleine weiße Blüten öffnen sich an den Hängen. Aus jeder befruchteten kann bis zum Herbst eine Olive werden."], "Autumn: the harvest": ["Automne : la récolte", "Herbst: die Ernte"], "Portugal usually picks in October and November, sometimes into winter. Olives turn from green to purple, and picking time shapes the taste.": ["Au Portugal, on récolte surtout en octobre et novembre, parfois jusqu'en hiver. Les olives passent du vert au violet, et le moment de la cueillette façonne le goût.", "In Portugal wird meist im Oktober und November geerntet, manchmal bis in den Winter. Die Oliven werden von grün zu violett, und der Erntezeitpunkt prägt den Geschmack."], "At the mill": ["Au moulin", "In der Mühle"], "Good oil is pressed soon after picking, by mechanical means only, and kept cool so its aroma survives.": ["Une bonne huile est pressée peu après la cueillette, uniquement par des moyens mécaniques, et au frais pour garder ses arômes.", "Gutes Öl wird bald nach der Ernte rein mechanisch gepresst und kühl gehalten, damit das Aroma bleibt."], "At your table": ["À votre table", "Auf Ihrem Tisch"], "Fruity, with a little bitterness and a peppery finish. That kick is normal in fresh olive oil.": ["Fruitée, un peu amère, avec une finale poivrée. Ce piquant est normal dans une huile fraîche.", "Fruchtig, leicht bitter, mit pfeffrigem Abgang. Diese Schärfe ist bei frischem Olivenöl normal."], "Two oils, two jobs": ["Deux huiles, deux usages", "Zwei Öle, zwei Aufgaben"], "One for the pan, one for the plate, so you never use your finest oil where you don't need to.": ["Une pour la poêle, une pour l'assiette : votre meilleure huile sert là où elle compte.", "Eines für die Pfanne, eines für den Teller. So kommt das feinste Öl dorthin, wo es zählt."], "Virgin olive oil for cooking, grilling and roasting. In India: your tadka, your sabzi, your air fryer.": ["Huile d'olive vierge pour cuire, griller et rôtir. En Inde : tadka, sabzi et friteuse à air.", "Natives Olivenöl zum Kochen, Grillen und Braten. In Indien: für Tadka, Sabzi und Heißluftfritteuse."], "Extra virgin olive oil for finishing: salads, warm bread, dal just before serving.": ["Huile d'olive vierge extra pour la finition : salades, pain chaud, dal juste avant de servir.", "Natives Olivenöl extra zum Verfeinern: Salate, warmes Brot, Dal kurz vor dem Servieren."], "Tin, funnel, bottle": ["Bidon, entonnoir, bouteille", "Dose, Trichter, Flasche"], "Get your tin": ["Prenez votre bidon", "Dose bereitstellen"], "A 1 litre tin keeps the oil away from light.": ["Un bidon de 1 litre protège l'huile de la lumière.", "Die 1-Liter-Dose schützt das Öl vor Licht."], "Set the funnel": ["Placez l'entonnoir", "Trichter einsetzen"], "Take off the nozzle cap and sit the funnel in the bottle.": ["Retirez le bouchon verseur et posez l'entonnoir sur la bouteille.", "Spritzverschluss abnehmen und den Trichter in die Flasche setzen."], "Pour": ["Versez", "Eingießen"], "Tilt the tin gently and watch the bottle fill.": ["Inclinez doucement le bidon et regardez la bouteille se remplir.", "Dose sanft kippen und zusehen, wie sich die Flasche füllt."], "Cap and cook": ["Fermez et cuisinez", "Zuschrauben und kochen"], "Screw the nozzle back on. Store the tin somewhere cool and dark.": ["Revissez le bouchon. Rangez le bidon au frais et à l'abri de la lumière.", "Verschluss wieder aufschrauben. Die Dose kühl und dunkel lagern."], "Running low? Order cans": ["Presque vide ? Commandez des recharges", "Fast leer? Dosen nachbestellen"], "Your box is bought once. When your tins are empty, keep your bottles and funnel and order 500 ml refill cans. Cans are sold on their own, not in the box.": ["Le coffret s'achète une fois. Quand vos bidons sont vides, gardez bouteilles et entonnoir et commandez des recharges de 500 ml. Elles sont vendues à part, pas dans le coffret.", "Die Box kaufen Sie einmal. Sind die großen Dosen leer, behalten Sie Flaschen und Trichter und bestellen 500-ml-Nachfülldosen. Diese gibt es einzeln, nicht in der Box."], "Keep your bottles": ["Gardez vos bouteilles", "Flaschen behalten"], "Sizzle and Drizzle stay in your kitchen.": ["Sizzle et Drizzle restent dans votre cuisine.", "Sizzle und Drizzle bleiben in Ihrer Küche."], "Order a can": ["Commandez une recharge", "Dose bestellen"], "Choose virgin for cooking or extra virgin for finishing.": ["Vierge pour cuire ou vierge extra pour la finition.", "Nativ zum Kochen oder nativ extra zum Verfeinern."], "Pour and recycle": ["Versez et recyclez", "Umfüllen und recyceln"], "Fill the bottle through your funnel, then recycle the metal can.": ["Remplissez la bouteille avec l'entonnoir, puis recyclez la boîte en métal.", "Flasche durch den Trichter füllen, dann die Metalldose recyceln."], "Lighter on the planet": ["Plus léger pour la planète", "Schonender für die Umwelt"], "Reusing the same bottles means no new plastic bottle with every order, and metal cans can be recycled.": ["Réutiliser les mêmes bouteilles évite une nouvelle bouteille en plastique à chaque commande, et les boîtes en métal se recyclent.", "Wer dieselben Flaschen wiederverwendet, braucht nicht bei jeder Bestellung eine neue Plastikflasche, und Metalldosen sind recycelbar."], "The Azeito box": ["Le coffret Azeito", "Die Azeito-Box"], "Two tins, two bottles, a steel funnel and a recipe guide, packed in kraft card printed with the hills of home.": ["Deux bidons, deux bouteilles, un entonnoir en acier et un livret de recettes, dans un carton kraft illustré de nos collines.", "Zwei Dosen, zwei Flaschen, ein Stahltrichter und ein Rezeptheft in Kraftkarton mit den Hügeln der Heimat."], "What is inside": ["Dans le coffret", "Das ist drin"], "Two 1 litre tins, one Sizzle bottle, one Drizzle bottle, a steel funnel and a recipe guide. Refill cans are ordered separately.": ["Deux bidons de 1 litre, une bouteille Sizzle, une bouteille Drizzle, un entonnoir en acier et un livret de recettes. Les recharges se commandent à part.", "Zwei 1-Liter-Dosen, eine Sizzle-Flasche, eine Drizzle-Flasche, ein Stahltrichter und ein Rezeptheft. Nachfülldosen werden separat bestellt."], "Be first to taste it": ["Goûtez-la en premier", "Als Erste probieren"], "Azeito is not on sale yet. Leave your email and we will write when the first bottles are ready, starting with India.": ["Azeito n'est pas encore en vente. Laissez votre e-mail et nous vous écrirons quand les premières bouteilles seront prêtes, en commençant par l'Inde.", "Azeito ist noch nicht erhältlich. Hinterlassen Sie Ihre E-Mail, wir melden uns, sobald die ersten Flaschen bereit sind, zuerst in Indien."], "Name": ["Nom", "Name"], "Email": ["E-mail", "E-Mail"], "City": ["Ville", "Ort"], "Which oil?": ["Quelle huile ?", "Welches Öl?"], "Both": ["Les deux", "Beide"], "Sizzle, for cooking": ["Sizzle, pour cuire", "Sizzle, zum Kochen"], "Drizzle, for salads": ["Drizzle, pour les salades", "Drizzle, für Salate"], "Email me about the Azeito launch. I can ask to be removed at any time.": ["Informez-moi du lancement d'Azeito. Je peux demander mon retrait à tout moment.", "Informieren Sie mich per E-Mail zum Start von Azeito. Ich kann mich jederzeit abmelden."], "The waiting list is not open yet, so your details were not saved. Please check back soon.": ["La liste n'est pas encore ouverte : vos données n'ont pas été enregistrées. Revenez bientôt.", "Die Warteliste ist noch nicht offen, Ihre Daten wurden nicht gespeichert. Schauen Sie bald wieder vorbei."], "Sending…": ["Envoi…", "Wird gesendet…"], "You're on the list. Thank you.": ["Vous êtes sur la liste. Merci.", "Sie stehen auf der Liste. Danke."], "That did not send. Check your connection and try again.": ["L'envoi a échoué. Vérifiez votre connexion et réessayez.", "Senden fehlgeschlagen. Bitte Verbindung prüfen und erneut versuchen."], "Azeite de verdade. Da terra de Bragança para a sua mesa.": ["Azeite de verdade. Da terra de Bragança para a sua mesa.", "Azeite de verdade. Da terra de Bragança para a sua mesa."], "Open Azeito box with two 1 litre tins, Sizzle and Drizzle bottles and a steel funnel": ["Coffret Azeito ouvert avec deux bidons de 1 litre, les bouteilles Sizzle et Drizzle et un entonnoir", "Offene Azeito-Box mit zwei 1-Liter-Dosen, Sizzle- und Drizzle-Flasche und Trichter"], "Scroll to open the box.": ["Faites défiler pour ouvrir le coffret.", "Zum Öffnen der Box scrollen."]};
+let lang='en';const tr=k=>lang==='en'||!T[k]?k:T[k][lang==='fr'?0:1];
+const nodes=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let n;n=walk.nextNode();){const k=n.nodeValue.replace(/\s+/g,' ').trim();if(T[k])nodes.push([n,k,n.nodeValue.startsWith(' ')?' ':''])}
+const attrs=[...document.querySelectorAll('[alt],[aria-label]')].flatMap(e=>['alt','aria-label'].filter(a=>T[e.getAttribute(a)]).map(a=>[e,a,e.getAttribute(a)]));
+function setLang(l){lang=l;document.documentElement.lang=l;nodes.forEach(([n,k,p])=>n.nodeValue=p+tr(k));attrs.forEach(([e,a,k])=>e.setAttribute(a,tr(k)));$('#msg').textContent='';document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.lang=l}catch{}tick()}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+{let l;try{l=localStorage.lang}catch{}l=l||navigator.language.slice(0,2);if(l==='fr'||l==='de')setLang(l)}
+
+$('#wl').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('#msg'),f=e.target;
+  if(!FORM_ENDPOINT){m.textContent=tr('The waiting list is not open yet, so your details were not saved. Please check back soon.');return}
+  m.textContent=tr('Sending…');
+  try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+    if(!r.ok)throw 0;f.reset();m.textContent=tr("You're on the list. Thank you.")}
+  catch{m.textContent=tr('That did not send. Check your connection and try again.')}
+});
+</script>
+</body>
+</html>
